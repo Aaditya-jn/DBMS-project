@@ -8,6 +8,7 @@ import { AuthPage } from './pages/AuthPage';
 import { IssueDetail } from './pages/IssueDetail';
 import { Report } from './pages/Report';
 import { Admin } from './pages/Admin';
+import { Account } from './pages/Account';
 
 function Protected({ children, admin = false }: { children: ReactNode; admin?: boolean }) {
   const { user, loading } = useAuth();
@@ -56,6 +57,14 @@ export default function App() {
               element={
                 <Protected admin>
                   <Admin />
+                </Protected>
+              }
+            />
+            <Route
+              path="/account"
+              element={
+                <Protected>
+                  <Account />
                 </Protected>
               }
             />

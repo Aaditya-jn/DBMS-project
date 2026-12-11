@@ -1,4 +1,4 @@
-const API = import.meta.env.VITE_API_URL ?? 'http://localhost:8000';
+const API = (import.meta.env.VITE_API_URL ?? '').trim().replace(/\/+$/, '');
 
 export type TaskAssignment = {
   id: number;
@@ -87,6 +87,7 @@ type TokenResponse = {
 };
 
 async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
+  if (!API) throw new Error('Set VITE_API_URL in frontend/.env to connect the CivicFix API.');
   const token = localStorage.getItem('token');
   const headers = new Headers(options.headers);
   if (token) headers.set('Authorization', `Bearer ${token}`);
