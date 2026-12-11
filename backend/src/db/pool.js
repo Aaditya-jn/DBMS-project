@@ -4,6 +4,10 @@ import { config } from '../config.js';
 const { Pool, Client } = pg;
 
 export function createPool() {
+  if (config.databaseUrl) {
+    return new Pool({ connectionString: config.databaseUrl });
+  }
+
   return new Pool({
     host: config.db.host,
     port: config.db.port,

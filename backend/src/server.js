@@ -4,7 +4,9 @@ import { initDb } from './db/initDb.js';
 import { createApp } from './app.js';
 
 async function start() {
-  await ensureDatabaseExists();
+  if (!config.databaseUrl) {
+    await ensureDatabaseExists();
+  }
   const pool = createPool();
   await initDb(pool);
 
