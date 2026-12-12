@@ -9,6 +9,7 @@ import { IssueDetail } from './pages/IssueDetail';
 import { Report } from './pages/Report';
 import { Admin } from './pages/Admin';
 import { Account } from './pages/Account';
+import { IndiaMapDemo } from './components/3d-globe-demo';
 
 function Protected({ children, admin = false }: { children: ReactNode; admin?: boolean }) {
   const { user, loading } = useAuth();
@@ -52,6 +53,7 @@ export default function App() {
               }
             />
             <Route path="/issues/:id" element={<IssueDetail />} />
+            <Route path="/map" element={<IndiaMapDemo />} />
             <Route
               path="/admin"
               element={

@@ -17,6 +17,7 @@ import {
 import { api, type Issue } from '../api/client';
 import { useAuth } from '../context/AuthContext';
 import { Button, IssueCard, Skeleton } from '../components/ui';
+import { IndiaIssueMap } from '../components/ui/3d-india-map';
 
 const categories = ['All issues', 'Roads', 'Sanitation', 'Water Supply', 'Electricity', 'Public Safety', 'Other'];
 
@@ -29,6 +30,7 @@ export function Home() {
   const [search, setSearch] = useState('');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [reloadTick, setReloadTick] = useState(0);
   const { user } = useAuth();
 
   useEffect(() => {
@@ -45,7 +47,7 @@ export function Home() {
       .then((d) => setItems(d.items))
       .catch((e) => setError(e.message))
       .finally(() => setLoading(false));
-  }, [category, status, sort, mineOnly, search, user]);
+  }, [category, status, sort, mineOnly, search, user, reloadTick]);
 
   const reportPath = user ? '/report' : '/signup';
 
@@ -199,6 +201,24 @@ export function Home() {
         </div>
       </section>
 
+      <section className="mx-auto max-w-[1164px] px-4 pt-12 sm:px-6 lg:px-0" aria-label="3D India civic issue map">
+        <div className="mb-5 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <div className="eyebrow muted-eyebrow">LIVE GEOGRAPHIC TRACKER</div>
+            <h2 className="mt-2 font-['DM_Serif_Display',Georgia,serif] text-[29px] font-normal tracking-[-0.035em] text-[#26392e]">
+              Civic reports across India<span className="text-[#dc754e]">.</span>
+            </h2>
+            <p className="mt-1 text-xs text-[#737c73]">
+              Rotate and zoom the 3D map to explore active reports with pinned coordinates.
+            </p>
+          </div>
+          <Link to="/map" className="text-link">
+            Open full map view <ArrowUpRight size={15} />
+          </Link>
+        </div>
+        <IndiaIssueMap />
+      </section>
+
       <section className="feed-section" id="issues">
         <div className="feed-heading">
           <div>
@@ -260,8 +280,8 @@ export function Home() {
           <div className="empty-state">
             <h3>We couldn’t load local reports.</h3>
             <p>{error}</p>
-            <Button onClick={() => window.location.reload()} variant="outline">
-              Try again
+            <Button onClick={() => setReloadTick((t) => t + 1)} variant="outline">
+              Retry
             </Button>
           </div>
         ) : loading ? (
